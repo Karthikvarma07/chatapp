@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+
+<title>Realtime Chat</title>
+
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+
+<body>
+
+
+<div class="chat-container">
+
+    <div class="chat-header">
+
+        💬 Realtime Chat
+
+        <div id="userCount">
+            0 users online
+        </div>
+
+    </div>
+
+    <ul id="messages"></ul>
+
+    <div class="input-area">
+
+        <input id="messageInput"
+               placeholder="Type message...">
+
+        <button onclick="sendMessage()">
+            Send
+        </button>
+
+    </div>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+
+    const socket = io();
+
+    const username = prompt("Enter your username");
+
+    socket.emit('new user', username);
+
+    const messagesList =
+        document.getElementById('messages');
+
+    /* Load Old Messages */
+
+    fetch('/messages')
+
+    .then(res => res.json())
+
+    .then(messages => {
+
+        messages.forEach(displayMessage);
+
+    });
+
+    /* Online Users */
+
+    socket.on('online users', (count) => {
+
+        document.getElementById('userCount').textContent =
+            `${count} users online`;
+
+    });
+
+    /* System Messages */
+
+    socket.on('system message', (msg) => {
+
+        const li = document.createElement('li');
+
+        li.classList.add('system-message');
+
+        li.textContent = msg;
+
+        messagesList.appendChild(li);
+
+    });
+
+    /* Send Message */
+
+    function sendMessage() {
+
+        const input =
+            document.getElementById('messageInput');
+
+        if(input.value.trim() === '') return;
+
+        socket.emit('chat message', {
+
+            username: username,
+
+            text: input.value
+
+        });
+
+        input.value = '';
+
+    }
+
+    /* Receive Message */
+
+    socket.on('chat message', (msg) => {
+
+        displayMessage(msg);
+
+    });
+
+    /* Display Message */
+
+    function displayMessage(msg) {
+
+        const li = document.createElement('li');
+
+        if(msg.username === username) {
+
+            li.classList.add('my-message');
+
+        }
+
+        else {
+
+            li.classList.add('other-message');
+
+        }
+
+        li.innerHTML = `
+
+            <strong>${msg.username || 'User'}</strong>
+
+            <div class="message-text">
+                ${msg.text || msg}
+            </div>
+
+            <div class="time">
+                ${msg.time || ''}
+            </div>
+
+        `;
+
+        messagesList.appendChild(li);
+
+        messagesList.scrollTop =
+            messagesList.scrollHeight;
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,162 @@
+body {
+margin: 0;
+padding: 0;
+background: #313338;
+font-family: Arial, sans-serif;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+}
+
+/* Main Chat Container */
+
+.chat-container {
+width: 450px;
+height: 700px;
+background: #2b2d31;
+border-radius: 12px;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+box-shadow: 0 0 25px rgba(0,0,0,0.5);
+}
+
+/* Header */
+
+.chat-header {
+background: #1e1f22;
+color: white;
+padding: 18px;
+text-align: center;
+font-size: 24px;
+font-weight: bold;
+border-bottom: 1px solid #3f4147;
+}
+
+/* Online Users */
+
+#userCount {
+font-size: 14px;
+margin-top: 5px;
+color: #949ba4;
+}
+
+/* Messages Area */
+
+#messages {
+flex: 1;
+list-style: none;
+margin: 0;
+padding: 20px;
+overflow-y: auto;
+background: #313338;
+}
+
+/* Each Message */
+
+#messages li {
+color: white;
+padding: 12px 15px;
+margin-bottom: 14px;
+border-radius: 14px;
+width: fit-content;
+max-width: 75%;
+word-wrap: break-word;
+font-size: 15px;
+line-height: 1.5;
+}
+
+/* Username */
+
+strong {
+color: #ffffff;
+font-size: 15px;
+}
+
+/* Message Text */
+
+.message-text {
+color: #d1d5db;
+margin-top: 4px;
+}
+
+/* My Messages */
+
+.my-message {
+background: #5865f2;
+margin-left: auto;
+}
+
+/* Other Messages */
+
+.other-message {
+background: #404249;
+}
+
+/* System Message */
+
+.system-message {
+background: transparent !important;
+color: #949ba4 !important;
+text-align: center;
+margin: 10px auto;
+font-style: italic;
+}
+
+/* Time */
+
+.time {
+font-size: 11px;
+color: #c4c9ce;
+margin-top: 5px;
+text-align: right;
+}
+
+/* Input Area */
+
+.input-area {
+display: flex;
+padding: 14px;
+background: #1e1f22;
+border-top: 1px solid #3f4147;
+}
+
+/* Input Box */
+
+#messageInput {
+flex: 1;
+padding: 14px;
+border: none;
+border-radius: 8px;
+outline: none;
+font-size: 15px;
+background: #383a40;
+color: white;
+}
+
+/* Placeholder */
+
+#messageInput::placeholder {
+color: #949ba4;
+}
+
+/* Send Button */
+
+button {
+margin-left: 10px;
+padding: 12px 18px;
+border: none;
+border-radius: 8px;
+background: #5865f2;
+color: white;
+font-size: 15px;
+cursor: pointer;
+transition: 0.3s;
+}
+
+/* Hover */
+
+button:hover {
+background: #4752c4;
+}
