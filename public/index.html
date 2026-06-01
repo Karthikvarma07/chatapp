@@ -19,7 +19,9 @@
       content="#5865F2">
 
 </head>
+
 <body>
+
 <div class="chat-container">
 
     <div class="chat-header">
@@ -59,6 +61,20 @@
 
     const messagesList =
         document.getElementById('messages');
+
+    /* NEW: Enter To Send */
+
+    document
+        .getElementById('messageInput')
+        .addEventListener('keypress', function(event) {
+
+            if (event.key === 'Enter') {
+
+                sendMessage();
+
+            }
+
+        });
 
     /* Load Old Messages */
 
